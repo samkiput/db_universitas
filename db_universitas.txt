@@ -1,0 +1,119 @@
+MariaDB [(none)]> create db_universitas;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'db_universitas' at line 1
+MariaDB [(none)]> create database db_universitas;
+Query OK, 1 row affected (0.002 sec)
+
+
+
+MariaDB [(none)]> use db_universitas;
+Database changed
+MariaDB [db_universitas]> create table mahasiswa(
+    -> id int auto_increment primary key,
+    -> nama varchar(50),
+    -> alamat text,
+    -> tahun_lahir int,
+    -> tahun_masuk int,
+    ->
+    -> jurusan varchar(50)
+    -> );
+Query OK, 0 rows affected (0.022 sec)
+
+
+
+MariaDB [db_universitas]> INSERT INTO mahasiswa (id, nama, alamat, tahun_lahir, tahun_masuk, jurusan)
+    -> VALUES
+    -> (1, 'caca', 'Bogor', 2000, 2015, 'Sastra'),
+    -> (2, 'cici', 'Jakarta', 2002, 2017, 'Inggris'),
+    -> (3, 'cece', 'Bogor', 2005, 2015, 'Informatika'),
+    -> (4, 'cucu', 'Depok', 2000, 2018, 'ked.gigi'),
+    -> (5, 'coco', 'Tangerang', 2001, 2015, 'Sistem informasi');
+Query OK, 5 rows affected (0.004 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+
+
+MariaDB [db_universitas]> select * from mahasiswa;
++----+------+-----------+-------------+-------------+------------------+
+| id | nama | alamat    | tahun_lahir | tahun_masuk | jurusan          |
++----+------+-----------+-------------+-------------+------------------+
+|  1 | caca | Bogor     |        2000 |        2015 | Sastra           |
+|  2 | cici | Jakarta   |        2002 |        2017 | Inggris          |
+|  3 | cece | Bogor     |        2005 |        2015 | Informatika      |
+|  4 | cucu | Depok     |        2000 |        2018 | ked.gigi         |
+|  5 | coco | Tangerang |        2001 |        2015 | Sistem informasi |
++----+------+-----------+-------------+-------------+------------------+
+5 rows in set (0.000 sec)
+
+
+MariaDB [db_universitas]> UPDATE mahasiswa
+    -> SET alamat = 'Solo'
+    -> WHERE nama = 'cucu';
+Query OK, 1 row affected (0.004 sec)
+
+
+
+MariaDB [db_universitas]> DELETE FROM mahasiswa
+    -> WHERE nama = 'cici';
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [db_universitas]> SELECT nama, tahun_lahir, tahun_masuk FROM mahasiswa;
++------+-------------+-------------+
+| nama | tahun_lahir | tahun_masuk |
++------+-------------+-------------+
+| caca |        2000 |        2015 |
+| cece |        2005 |        2015 |
+| cucu |        2000 |        2018 |
+| coco |        2001 |        2015 |
++------+-------------+-------------+
+4 rows in set (0.000 sec)
+
+MariaDB [db_universitas]>
+MariaDB [db_universitas]> SELECT DISTINCT jurusan from mahasiswa;
++------------------+
+| jurusan          |
++------------------+
+| Sastra           |
+| Informatika      |
+| ked.gigi         |
+| Sistem informasi |
++------------------+
+4 rows in set (0.001 sec)
+
+MariaDB [db_universitas]> SELECT *, (tahun_masuk - tahun_lahir) AS usia_saat_masuk FROM mahasiswa;
++----+------+-----------+-------------+-------------+------------------+-----------------+
+| id | nama | alamat    | tahun_lahir | tahun_masuk | jurusan          | usia_saat_masuk |
++----+------+-----------+-------------+-------------+------------------+-----------------+
+|  1 | caca | Bogor     |        2000 |        2015 | Sastra           |              15 |
+|  3 | cece | Bogor     |        2005 |        2015 | Informatika      |              10 |
+|  4 | cucu | Solo      |        2000 |        2018 | ked.gigi         |              18 |
+|  5 | coco | Tangerang |        2001 |        2015 | Sistem informasi |              14 |
++----+------+-----------+-------------+-------------+------------------+-----------------+
+4 rows in set (0.000 sec)
+
+MariaDB [db_universitas]> SELECT *, (tahun_masuk - tahun_lahir) AS usia_saat_masuk
+    ->      FROM mahasiswa
+    ->      ORDER BY usia_saat_masuk DESC;
++----+------+-----------+-------------+-------------+------------------+-----------------+
+| id | nama | alamat    | tahun_lahir | tahun_masuk | jurusan          | usia_saat_masuk |
++----+------+-----------+-------------+-------------+------------------+-----------------+
+|  4 | cucu | Solo      |        2000 |        2018 | ked.gigi         |              18 |
+|  1 | caca | Bogor     |        2000 |        2015 | Sastra           |              15 |
+|  5 | coco | Tangerang |        2001 |        2015 | Sistem informasi |              14 |
+|  3 | cece | Bogor     |        2005 |        2015 | Informatika      |              10 |
++----+------+-----------+-------------+-------------+------------------+-----------------+
+4 rows in set (0.006 sec)
+
+MariaDB [db_universitas]> SELECT nama, jurusan, (tahun_masuk - tahun_lahir) AS usia_saat_masuk
+    ->      FROM mahasiswa
+    ->      WHERE (tahun_masuk - tahun_lahir) <= 15;
++------+------------------+-----------------+
+| nama | jurusan          | usia_saat_masuk |
++------+------------------+-----------------+
+| caca | Sastra           |              15 |
+| cece | Informatika      |              10 |
+| coco | Sistem informasi |              14 |
++------+------------------+-----------------+
+3 rows in set (0.005 sec)
+
+MariaDB [db_universitas]> DELETE FROM mahasiswa;
+Query OK, 4 rows affected (0.005 sec)
